@@ -1,0 +1,9 @@
+# Datasets e resultados do YOLO
+**/datasets/
+**/runs/
+*.pt
+
+# Arquivos comuns a ignorar
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
