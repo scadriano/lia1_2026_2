@@ -1,0 +1,1 @@
+Esta Entrega (2) aborda o projeto de classificação de comentários (reviews) do dataset IMDB no Keras, em opiniões positivas ou negativas, utilizando rede neural. 
