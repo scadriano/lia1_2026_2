@@ -16,6 +16,20 @@ específicos oferecem pré e pós-processamento apropriados à modalidade.
 Isso significa que, embora o Leitor ONNX tenha sido usado primariamente para analisar modelos 
 textuais, também pode verificar .onnx que trabalhem com imagens. 
 
+## Demo online
+
+O **Universal ONNX Reader** está disponível online em:
+
+**https://leitor-universal-onnx.vercel.app**
+
+A aplicação executa os modelos ONNX diretamente no navegador utilizando ONNX Runtime Web. Os modelos e arquivos auxiliares selecionados pelo usuário são processados client-side.
+
+Para testar o classificador desenvolvido nesta atividade, carregue simultaneamente os arquivos disponíveis em `examples/sentiment-imdb/`:
+
+- `sentiment_imdb.onnx`
+- `model.json`
+- `vocab.json`
+
 ## Modelo desenvolvido
 
 O notebook em `notebook/Tarefa_2_Classificacao_ONNX.ipynb` contém:
