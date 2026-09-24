@@ -1,0 +1,33 @@
+{
+  "manifest_version": "1.0",
+  "model": {
+    "name": "MobileNetV2 ImageNet",
+    "description": "Example ImageNet image classifier package.",
+    "format": "onnx",
+    "task": "image-classification"
+  },
+  "inputs": [
+    {"name": "input", "dtype": "float32", "shape": ["batch", 3, 224, 224], "semantic": "image"}
+  ],
+  "outputs": [
+    {"name": "output", "dtype": "float32", "shape": ["batch", 1000], "semantic": "logits"}
+  ],
+  "preprocessing": {
+    "type": "image",
+    "width": 224,
+    "height": 224,
+    "channels": 3,
+    "layout": "NCHW",
+    "color_order": "RGB",
+    "scale": 0.00392156862745098,
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225],
+    "resize": "stretch"
+  },
+  "postprocessing": {
+    "type": "multiclass_classification",
+    "activation": "softmax",
+    "labels_file": "imagenet_classes.json",
+    "top_k": 5
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "manifest_version": "1.0",
+  "model": {
+    "name": "IMDB Sentiment Classifier",
+    "description": "Classificador binário de sentimento de avaliações.",
+    "format": "onnx",
+    "task": "text-classification"
+  },
+  "runtime": {
+    "recommended": "onnxruntime-web",
+    "opset": 18
+  },
+  "inputs": [
+    {
+      "name": "input",
+      "dtype": "int32",
+      "shape": [
+        "batch",
+        200
+      ],
+      "semantic": "token_ids"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Identity:0",
+      "dtype": "float32",
+      "shape": [
+        "batch",
+        1
+      ],
+      "semantic": "probability"
+    }
+  ],
+  "preprocessing": {
+    "type": "text",
+    "tokenizer": {
+      "type": "imdb_word_index",
+      "lowercase": true,
+      "split": "whitespace",
+      "vocabulary_file": "vocab.json",
+      "vocabulary_size": 10000,
+      "index_offset": 3,
+      "unknown_token": 2,
+      "padding_token": 0
+    },
+    "sequence": {
+      "max_length": 200,
+      "padding": "pre",
+      "truncation": "pre"
+    }
+  },
+  "postprocessing": {
+    "type": "binary_classification",
+    "threshold": 0.5,
+    "classes": [
+      {
+        "id": 0,
+        "label": "Negativa"
+      },
+      {
+        "id": 1,
+        "label": "Positiva"
+      }
+    ]
+  }
+}
